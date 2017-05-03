@@ -34,7 +34,17 @@ config("pixman_config") {
   ]
 }
 
-# This configuration is for building the pixman code.
+# Group containing the configs and deps for building the pixman library.
+group("pixman_private") {
+  visibility = [ ":*" ]
+  public_configs = [ ":pixman_private_config" ]
+  public_deps = [
+    ":pixman_config_h",
+    ":pixman_version_h",
+  ]
+}
+
+# The configuration for building the pixman code.
 config("pixman_private_config") {
   visibility = [ ":*" ]
   cflags = [
@@ -45,7 +55,11 @@ config("pixman_private_config") {
     "-Wno-tautological-constant-out-of-range-compare",
     "-Wno-unused-const-variable",
     "-Wno-unused-local-typedef",
+    "-Wno-unused-function",
   ]
+
+  defines = [ "HAVE_CONFIG_H" ]
+  include_dirs = [ target_gen_dir ]
 }
 
 # The autoconf build generates these headers after following a series of steps that will produce the
@@ -105,6 +119,7 @@ source_set("pixman") {
     "pixman/pixman-region16.c",
     "pixman/pixman-region32.c",
     "pixman/pixman-solid-fill.c",
+    "pixman/pixman-sse2.c",
     "pixman/pixman-timer.c",
     "pixman/pixman-trap.c",
     "pixman/pixman-utils.c",
@@ -113,13 +128,24 @@ source_set("pixman") {
   ]
 
   public_configs = [ ":pixman_config" ]
-  configs += [ ":pixman_private_config" ]
+  deps = [
+    ":pixman_private",
+    ":pixman_ssse3",
+  ]
+}
 
-  defines = [ "HAVE_CONFIG_H" ]
-  include_dirs = [ target_gen_dir ]
+source_set("pixman_ssse3") {
+  visibility = [ ":*" ]
+
+  sources = [
+    "pixman/pixman-ssse3.c",
+  ]
+
+  cflags = [ "-mssse3" ]
+
+  configs += [ ":pixman_config" ]
 
   deps = [
-    ":pixman_config_h",
-    ":pixman_version_h",
+    ":pixman_private",
   ]
 }
