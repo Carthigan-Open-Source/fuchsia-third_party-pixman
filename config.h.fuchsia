@@ -146,11 +146,15 @@
 /* use OpenMP in the test suite */
 /* #undef USE_OPENMP */
 
+#if defined(_M_X64) || defined(__x86_64__) || defined(_M_IX86) || defined(__i386__)
+
 /* use SSE2 compiler intrinsics */
 #define USE_SSE2 1
 
 /* use SSSE3 compiler intrinsics */
 #define USE_SSSE3 1
+
+#endif
 
 /* use VMX compiler intrinsics */
 /* #undef USE_VMX */
