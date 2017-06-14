@@ -56,6 +56,9 @@ config("pixman_private_config") {
     "-Wno-unused-const-variable",
     "-Wno-unused-local-typedef",
     "-Wno-unused-function",
+    # Release builds in Fuchsia define -ffunction-sections, which causes
+    # the link of the combined cairo/pixman library to fail on x86_64.
+    "-fno-function-sections",
   ]
 
   if (current_cpu == "arm64") {
