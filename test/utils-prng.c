@@ -200,11 +200,16 @@ randmemset_internal (prng_t                  *prng,
         else
         {
 #ifdef HAVE_GCC_VECTOR_EXTENSIONS
+#define BSWAP_SHUFFLEMASK 3, 2, 1, 0, 7, 6, 5, 4, 11, 10, 9, 8, 15, 14, 13, 12
+#if defined(__clang__)
+            randdata.vb = __builtin_shufflevector (randdata.vb, randdata.vb, BSWAP_SHUFFLEMASK);
+#else
             const uint8x16 bswap_shufflemask =
             {
-                3, 2, 1, 0, 7, 6, 5, 4, 11, 10, 9, 8, 15, 14, 13, 12
+                BSWAP_SHUFFLEMASK
             };
             randdata.vb = __builtin_shuffle (randdata.vb, bswap_shufflemask);
+#endif
             store_rand_128_data (buf, &randdata, aligned);
             buf += 16;
 #else
