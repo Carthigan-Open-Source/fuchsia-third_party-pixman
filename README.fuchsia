@@ -1,6 +1,8 @@
 Name: pixman
 URL: http://www.pixman.org/
-Upstream git: https://anongit.freedesktop.org/git/pixman.git
+License: MIT
+License File: COPYING
+Upstream Git: https://anongit.freedesktop.org/git/pixman.git
 Description:
 
 Pixman is a low-level software library for pixel manipulation, providing
