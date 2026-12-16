@@ -1,0 +1,10 @@
+Name: pixman
+URL: http://www.pixman.org/
+License: MIT
+License File: COPYING
+Upstream Git: https://anongit.freedesktop.org/git/pixman.git
+Description:
+
+Pixman is a low-level software library for pixel manipulation, providing
+features such as image compositing and trapezoid rasterization.
+
